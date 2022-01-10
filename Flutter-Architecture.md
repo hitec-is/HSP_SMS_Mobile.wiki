@@ -1,4 +1,4 @@
-# 화신정공 안전관리 모바일 앱
+# Flutter Project Architecture
 
 **<참고>**: 해당 문서는 프로그램 실행 보다 개발 측면에서 설명을 주로 다룬다. 구동법 및 사용 방법은 해당 directory의 [README](https://github.com/hitec-is/HSP_SMS_Mobile/blob/master/frontend/README.md) 를 참고하라.
 
@@ -7,7 +7,10 @@
 - [Packages](#packages)
     - [build_runner](#build_runner)
     - [freezed](#freezed)
-- [Features](#features)
+    - [dartz](#dartz)
+    - [json_serializable](#json_serializable)
+    - [riverpod](#riverpod)
+
 
 ## Basic Principle
 - Flutter version은 ./pubspec.yaml 파일 최상단 주석을 확인한다
@@ -30,36 +33,17 @@
     - application layer로 부터 데이터를 받아 화면에 뿌려주는 역할 수행
 - domain layer는 data class 사용(freezed 패키지 사용)하여 entity를 표현한다
     - dart 언어 자체적으로 data class 를 지원하지 않기 때문에 freezed & build_runner 패키지로 code generation을 수행하여 사용
-    - data class에 대한 설명은 [아래](#data-class)를 참고하라
-- application layer는 Tagged Union(or Sealed Class) 를 이용하여 feature state 를 나타내는 작업을 수행한다
+    - data class에 대한 설명은 [다음](#data-class)을 참고하라
+- application layer는 Tagged Union(or Sealed Class)를 이용하여 feature state 를 나타내는 작업을 수행한다
     - dart 언어 자체적으로 sealed class를 지원하지 않기 때문에 freezed & build_runner 패키지로 code generation을 수행하여 사용
-    - sealed class에 대한 설명은 [아래](#sealed-class)를 참고하라
+    - sealed class에 대한 설명은 [다음](#sealed-class)을 참고하라
 - infrastructure의 repository 패턴에서는 functional programming의 Either 형태의 데이터를 다른 layer로 전달한다
-    - Either
-        - 어떠한 값이 두 가지 타입을 가질 수 있는 경우를 표현
-        - 맞는 값(Right)을 가지는 경우에는 맞는 값을 보여줘야 하지만 잘못된 값(Left)을 가졌을 때 역시 잘못된 값이라는 것을 보여줘야 하기 때문에 선택한 방법
-        - Either<A,B> 형태로 정의하고 값을 right 혹은 left 형태로 반환함
-        - 해당 패턴은 [dartz](https://pub.dev/packages/dartz) 패키지를 이용하여 구현함
-``` dart
-...
-// repository를 통해 외부 데이터를 받아온다
-Either<Data,Failure> fetchData() {
-  final results = _repository.getData();
-  if (results.statusCode = 200) {
-    // 외부로부터 제대로 값을 받았을 경우에는 "right" 로 값을 return 한다
-    return right(RemoteData.fromJson(results.data));
-  } else {
-    // 외부로부터 제대로 값을 받지 못했을 경우에는 "left" 로 값을 return 한다
-    return left(RemoteDataFailure());
-  }
-}
-...
-```
+    - Either은 [다음](#dartz)을 참고하라
 
 - ./build.yaml 파일은 build_runner 패키지를 이용하여 code generation을 수행할 때 참고하는 파일이다. 필요한 경우 내용을 추가해도 되지만, 수정할 때는 연관된 패키지 확인하여 문제가 없는지 확인하라
     - 필요하다면 수정
     - 대신 사용하고자 하는 패키지에서 공식적으로 추천하는 방법을 사용하라
-- compiler가 더 엄격하게, 혹은 더 유연하게 에러 및 경고를 잡아내기를 원한다면 ./analysis_options.yaml 파일을 수정하라
+- compiler가 더 엄격하게, 혹은 더 유연하게 에러 및 경고를 보여주기를 원한다면 ./analysis_options.yaml 파일을 수정하라
 ``` yaml
 # dart compiler가 ~.g.dart 라고 이름 지어져 있는 파일에 대해서는 정적 분석을 수행하지 않길 원한다
 analyzer:
@@ -72,17 +56,12 @@ analyzer:
 ### build_runner
 - 반복적으로 사용되는 기능들을 code generation 자동으로 생성해주는 패키지
 - freezed, json_serializable, auto_route, mockito, flutter_gen 등 다양한 패키지들을 위한 코드를 만들어 줌
-
+**패키지 선언**  
 <mark style='background-color: #ffd33d'>pubspec.yaml</mark>
 ```yaml
-dependencies:
-  ...
-  freezed_annotation: <latest-version>
-  ...
-
 dev_dependencies:
   ...
-  freezed: <latest-version>
+  build_runner: <latest-version>
   ...
 ```
 
@@ -104,7 +83,22 @@ flutter pub run build_runner watch --delete-conflicting-outputs
 
 ### freezed
 - dart 자체적으로 지원하지 않는 data class, tagged union(or sealed class) 를 생성해주는 패키지
+- json_serializable 패키지와 연동하여 Serialization, Deserialization 코드도 자동으로 생성할 수 있음
 - 정의 이후 build_runner command 를 사용하여 코드 생성을 해줘야 사용할 수 있음
+
+**패키지 선언**  
+<mark style='background-color: #ffd33d'>pubspec.yaml</mark>
+```yaml
+dependencies:
+  ...
+  freezed_annotation: <latest-version>
+  ...
+
+dev_dependencies:
+  ...
+  freezed: <latest-version>
+  ...
+```
 
 **data class 정의**  
 <mark style='background-color: #ffd33d'>file_name.dart</mark>
@@ -112,6 +106,8 @@ flutter pub run build_runner watch --delete-conflicting-outputs
 import 'package:freezed_annotation/freezed_annotation.dart';
 
 part 'file_name.freezed.dart';
+// json_serializable 사용할 때는 다음 추가
+part 'file_name.g.dart';
 
 @freezed
 class FileName with $FileName {
@@ -122,6 +118,10 @@ class FileName with $FileName {
     required double field3,
     required List<String> field4,
   }) = _FileName;
+
+  // Deserialization 생성 코드
+  factory FileName.fromJson(Map<String,dynamic> json) => _$FileNameFromJson(json);
+
 }
 ```
 
@@ -158,12 +158,73 @@ class FileName with $FileName {
 - 코드를 수정하게 되었을 때, 의도치 않은 에러가 발생하는 것을 compiler를 이용하여 쉽게 막아줄 수 있게 만들어주는 유용한 패턴
 - 공식 문서는 [다음](https://kotlinlang.org/docs/sealed-classes.html)을 참고
 
-## Features
-1. auth : 
-2. check
-3. core
-4. menus
-5. splash
-6. tag
-7. theme
-8. version_check
+### dartz
+- dart 에서 functional programing 기능을 사용할 수 있게 해주는 패키지
+- Either
+    - 어떠한 값이 두 가지 타입을 가질 수 있는 경우를 표현
+    - presentation layer에서 맞는 값(Right)을 가지는 경우에는 맞는 값을 보여줘야 하지만 잘못된 값(Left)을 가졌을 때 역시 잘못된 값이라는 것을 보여줘야 하기 때문에 선택한 방법
+    - Either<A,B> 형태로 정의하고 값을 right 혹은 left 형태로 반환함
+    - 해당 패턴은 [dartz](https://pub.dev/packages/dartz) 패키지를 이용하여 구현함
+
+**패키지 선언**  
+<mark style='background-color: #ffd33d'>pubspec.yaml</mark>
+```yaml
+dependencies:
+  ...
+  dartz: <latest-version>
+  ...
+
+```
+
+**Either pattern 사용**
+``` dart
+...
+// repository를 통해 외부 데이터를 받아온다
+Either<Data,Failure> fetchData() {
+  final results = _repository.getData();
+  if (results.statusCode = 200) {
+    // 외부로부터 제대로 값을 받았을 경우에는 "right" 로 값을 return 한다
+    return right(RemoteData.fromJson(results.data));
+  } else {
+    // 외부로부터 제대로 값을 받지 못했을 경우에는 "left" 로 값을 return 한다
+    return left(RemoteDataFailure());
+  }
+}
+...
+```
+
+### json_serializable
+- serialization, deserialization 하는 코드를 build_runner를 통해서 자동 생성하게 해주는 패키지
+- 사용 방법은 [freezed](#freezed) 참고
+
+**패키지 선언**  
+<mark style='background-color: #ffd33d'>pubspec.yaml</mark>
+```yaml
+dependencies:
+  ...
+  json_annotation: <latest-version>
+  ...
+
+dev_dependencies:
+  ...
+  json_serializable: <latest-version>
+  ...
+```
+**<주의>**: 일반적인 경우 객체를 여러 번 nested 하게 만들 경우 코드가 제대로 생성되지 않음 => 만들어져 있는 ./build.yaml을 참고 ([공식 해결 방법](https://pub.dev/packages/freezed#fromjson---classes-with-multiple-constructors) 참고)
+
+### riverpod
+- state management 와 dependency injection을 도와주는 패키지
+- 여러가지 riverpod 패키지 중 선택 기준은 [이곳](https://riverpod.dev/docs/getting_started#what-package-to-install)을 참고
+- 기본 사용 방법은 [이곳](https://riverpod.dev/docs/getting_started#usage-example-hello-world)을 참고
+- StateProvider, StateNotifier의 사용법 및 차이점은 [이 유튜브 동영상](https://www.youtube.com/watch?v=ttUNVsIl1tM&ab_channel=FunwithFlutter)을 참고
+- 프로젝트 각 feature의 shared directory에 provider를 선언하여 DI를 해주고 있는 것 역시 참고
+
+**패키지 선언**  
+<mark style='background-color: #ffd33d'>pubspec.yaml</mark>
+```yaml
+dependencies:
+  ...
+  flutter_riverpod: <latest-version>
+  ...
+```
+
