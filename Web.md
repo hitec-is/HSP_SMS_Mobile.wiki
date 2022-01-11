@@ -1,16 +1,7 @@
-<img src="./images/hwasin.png" alt="Hwasin" title="Hwasin" align="right" height="100" />
-
 # Hwasin APK Upload Page
-
-화신 APK 업로드 페이지 는 화신 안전 관리 앱 의 새 배포 버전(.apk) 을 업로드 하는데 사용하는 페이지임.
-
-[![Initial](./images/upload_page_initial.png)]()
-
-[![File added](./images/upload_page_added.png)]()
 
 ## Table of content
 
-- [How to use](#how-to-use)
 - [Dev Setup](#dev-setup)
     - [Flutter](#flutter)
         - [Windows](#windows)
@@ -39,10 +30,7 @@
 
 ## How to use
 
-- 아래 스크린샷의 프로세스를 참고
 
-[![Initial](./images/upload_page_1.png)]()
-[![Initial](./images/upload_page_2.png)]()
 
 ## Dev Setup
 
@@ -138,34 +126,7 @@ fvm flutter build web --web-renderer canvaskit
 ## Architecture
 
 ### Base Architecture
-Uncle Bob's Clean Architecture 참고  
-<p align="center">
-    <img src="./images/clean_architecture.jpg" width="500">
-</p>
-해당 개념을 이용한 Architecture
-
-<p align="center">
-    <img src="./images/flutter_architecture.png" width="450">
-</p>
-
-1. Presentation layer
- - 사용자와 interaction을 주고 받게 되는 계층
- - 사용자의 Input을 Application layer로 전달
-
-2. Applcation layer
- - Presentation layer로 부터 받은 Input을 Infrastructure layer로 전달하고 받은 값을 다시 State로 변환하여 사용자에게 전달함
-
-3. Domain layer
- - Domain의 정보를 담고 있는 entity 및 failure 객체를 보관하는 계층
- - Pure Business Logic의 핵심을 담고 있음
- - Flutter 에 관련된 logic은 담고 있으면 안됨
- - POJO(Plain Old Java Object)와 같이 PODO(Plain Old Dart Object) 를 담고 있어야 함
-
-4. Infrastructure layer
- - 데이터를 받아오는 로직을 책임지는 계층
- - repository가 remote, local datasource 와 통신하여 데이터를 가져옴
- - 데이터는 Data Transfer Object로 전환 됨
- - error 가 발생시 Exception을 Domain Layer로 넘기게 됨
+<a href="https://github.com/hitec-is/HSP_SMS_Mobile/wiki/Flutter-Packages">🦤 Flutter & Dart</a> 문서를 참고
 
 ### Project Architecture
 
