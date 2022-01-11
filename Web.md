@@ -276,10 +276,6 @@ freezed 패키지와 연동
 BLoC을 immutable한 Notifier를 이용하여 구현하는 상태관리 패키지  
 [pub.dev](https://pub.dev/packages/riverpod)
 
-#### Dio
-http 통신을 단순화한 패키지  
-[pub.dev](https://pub.dev/packages/dio)
-
 #### Dartz
 Dart 언어를 이용하여 functional programming 기능을 사용할 수 있게 만든 패키지  
 [pub.dev](https://pub.dev/packages/dartz)
