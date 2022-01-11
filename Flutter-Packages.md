@@ -5,6 +5,9 @@
 - [json_serializable](#json_serializable)
 - [dartz](#dartz)
 - [riverpod](#riverpod)
+- [dio](#dio)
+- [mockito](#mocikto)
+- [http_mock_adapter](#http_mock_adapter)
 
 ## build_runner
 - 반복적으로 사용되는 기능들을 code generation 자동으로 생성해주는 패키지
@@ -184,3 +187,73 @@ dependencies:
   flutter_riverpod: <latest-version>
   ...
 ```
+
+
+## Dio
+- http 통신을 단순화한 패키지  
+- [공식 문서](https://pub.dev/packages/dio)
+
+**패키지 선언**  
+<mark style='background-color: #ffd33d'>pubspec.yaml</mark>
+```yaml
+dependencies:
+  ...
+  dio: <latest-version>
+  ...
+```
+
+**Base URL 설정**
+``` dart
+final dio = Dio(
+    BaseOptions(
+      baseUrl: base-url-here, // base url 설정 ex. www.google.com
+      connectTimeout: 5000,
+      receiveTimeout: 5000,
+    );
+```
+
+**call**
+``` dart
+// get
+final results = dio.get("/endpoint");
+
+// post
+final results = dio.post("/endpoint");
+```
+
+## mockito
+- 테스트를 위한 mock을 build_runner를 사용하여 자동으로 생성해주는 패키지
+- [공식 문서](https://pub.dev/packages/mockito)
+
+**패키지 선언**  
+<mark style='background-color: #ffd33d'>pubspec.yaml</mark>
+```yaml
+dev_dependencies:
+  ...
+  mockito: <latest-version>
+  ...
+```
+**mock 선언**  
+```dart
+@GenerateMocks([class])
+void main(){
+  ...
+}
+```
+**mock 생성**  
+```bash
+flutter pub run build_runner watch --delete-conflicting-outputs
+```
+## http_mock_adapter
+- dio 테스트를 위한 패키지
+- [공식 문서](https://pub.dev/packages/http_mock_adapter)
+
+**패키지 선언**  
+<mark style='background-color: #ffd33d'>pubspec.yaml</mark>
+```yaml
+dev_dependencies:
+  ...
+  http_mock_adapter: <latest-version>
+  ...
+```
+
