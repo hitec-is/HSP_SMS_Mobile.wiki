@@ -32,12 +32,12 @@ flutter frontend 의 architecture에 대한 간략한 내용을 다룸
     - application layer로 부터 데이터를 받아 화면에 뿌려주는 역할 수행
 - domain layer는 data class 사용(freezed 패키지 사용)하여 entity를 표현한다
     - dart 언어 자체적으로 data class 를 지원하지 않기 때문에 freezed & build_runner 패키지로 code generation을 수행하여 사용
-    - data class에 대한 설명은 [다음](https://github.com/hitec-is/HSP_SMS_Mobile/wiki/Flutter-Packages#data-class)을 참고하라
+    - data class에 대한 설명은 [다음](https://github.com/hitec-is/HSP_SMS_Mobile/wiki/Flutter#data-class)을 참고하라
 - application layer는 Tagged Union(or Sealed Class)를 이용하여 feature state 를 나타내는 작업을 수행한다
     - dart 언어 자체적으로 sealed class를 지원하지 않기 때문에 freezed & build_runner 패키지로 code generation을 수행하여 사용
-    - sealed class에 대한 설명은 [다음](https://github.com/hitec-is/HSP_SMS_Mobile/wiki/Flutter-Packages#sealed-class)을 참고하라
+    - sealed class에 대한 설명은 [다음](https://github.com/hitec-is/HSP_SMS_Mobile/wiki/Flutter#sealed-class)을 참고하라
 - infrastructure의 repository 패턴에서는 functional programming의 Either 형태의 데이터를 다른 layer로 전달한다
-    - Either은 [다음](https://github.com/hitec-is/HSP_SMS_Mobile/wiki/Flutter-Packages#dartz)을 참고하라
+    - Either은 [다음](https://github.com/hitec-is/HSP_SMS_Mobile/wiki/Flutter#dartz)을 참고하라
 
 - ./build.yaml 파일은 build_runner 패키지를 이용하여 code generation을 수행할 때 참고하는 파일이다. 필요한 경우 내용을 추가해도 되지만, 수정할 때는 연관된 패키지 확인하여 문제가 없는지 확인하라
     - 필요하다면 수정
