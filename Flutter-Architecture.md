@@ -1,6 +1,7 @@
 # Flutter Project Architecture
 
-여기서 frontend는 mobile, web을 모두를 통칭하여 의미함
+frontend 의 architecture에 대한 간략한 내용을 다룸  
+단, 여기서 frontend는 mobile, web을 모두를 통칭하여 의미함
 
 ## Table of content
 - [Basic Principle](#basic-principle)
