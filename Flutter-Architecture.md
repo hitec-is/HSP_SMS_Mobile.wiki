@@ -8,6 +8,11 @@
 - ./lib 아래의 directory는 각각의 feature directory 로 구분한다. 다만 시스템 전반에서 사용되는 기능은 ./lib/core 안에 보관한다
    + ex) ./lib/auth: 로그인 및 로그아웃 기능, ./lib/check: 안전검사 기능
 - feature directory는 계층에 맞게 나눠 각각 **domain**, **infrastructure**, **application**, **presentation** 로 구분 짓는다
+
+<p align="center">
+    <img src="https://github.com/hitec-is/HSP_SMS_Mobile/blob/master/web/images/flutter_architecture.png" width="450">
+</p>
+
 1. domain
     - 앱의 실질적인 데이터가 구현되는 곳
     - (Clean Architecture 원칙 상) 비즈니스 로직 핵심이 들어가는 부분
