@@ -39,9 +39,9 @@
 - ./build.yaml 파일은 build_runner 패키지를 이용하여 code generation을 수행할 때 참고하는 파일이다. 필요한 경우 내용을 추가해도 되지만, 수정할 때는 연관된 패키지 확인하여 문제가 없는지 확인하라
     - 필요하다면 수정
     - 대신 사용하고자 하는 패키지에서 공식적으로 추천하는 방법을 사용하라
-- compiler가 더 엄격하게, 혹은 더 유연하게 에러 및 경고를 보여주기를 원한다면 ./analysis_options.yaml 파일을 수정하라
+- editor가 더 엄격하게, 혹은 더 유연하게 에러 및 경고를 보여주기를 원한다면 ./analysis_options.yaml 파일을 수정하라
 ``` yaml
-# dart compiler가 ~.g.dart 라고 이름 지어져 있는 파일에 대해서는 정적 분석을 수행하지 않길 원한다
+# dart editor가 ~.g.dart 라고 이름 지어져 있는 파일에 대해서는 정적 분석을 수행하지 않길 원한다
 analyzer:
   exclude:
     - "**/*.g.dart"
