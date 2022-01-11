@@ -7,9 +7,6 @@
         - [Windows](#windows)
         - [Mac/Linux](#mac/linux)
 - [Command](#command)
-    - [Run](#run)
-    - [Test](#test)
-    - [Build](#build)
 - [Architecture](#architecture)
     - [Base Architecture](#base-architecture)
     - [Project Architecture](#project-architecture)
@@ -86,42 +83,6 @@ brew install fvm
 
 **Note:** 통합 버전 매니저를 이용하고 싶다면 [asdf](https://github.com/asdf-vm/asdf-plugins) 참고
 
-
-## Command
-### Run
-
-fvm 사용하지 않는 경우
-```powershell
-flutter run -d web-server --web-renderer canvaskit
-```
-
-fvm 사용하는 경우
-```powershell
-fvm flutter run -d web-server --web-renderer canvaskit
-```
-
-### Test
-
-fvm 사용하지 않는 경우
-```powershell
-flutter test
-```
-
-fvm 사용하는 경우
-```powershell
-fvm flutter test
-```
-
-### Build
-fvm 사용하지 않는 경우
-```powershell
-flutter build web --web-renderer canvaskit
-```
-
-fvm 사용하는 경우
-```powershell
-fvm flutter build web --web-renderer canvaskit
-```
 
 ## Architecture
 
