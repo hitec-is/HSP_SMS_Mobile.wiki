@@ -1,14 +1,124 @@
-# Flutter Packages
+# Flutter
 ## Table of content
-- [build_runner](#build_runner)
-- [freezed](#freezed)
-- [json_serializable](#json_serializable)
-- [dartz](#dartz)
-- [riverpod](#riverpod)
-- [dio](#dio)
-- [mockito](#mocikto)
-- [http_mock_adapter](#http_mock_adapter)
+- [Installation](#installation)
+    - [Windows](#windows)
+    - [Mac](#mac)
+- [Commands](#commands)
+    - [Run](#run)
+    - [Test](#test)
+    - [Build](#build)
+- [Packages](#packages)
+    - [build_runner](#build_runner)
+    - [freezed](#freezed)
+    - [json_serializable](#json_serializable)
+    - [dartz](#dartz)
+    - [riverpod](#riverpod)
+    - [dio](#dio)
+    - [mockito](#mocikto)
+    - [http_mock_adapter](#http_mock_adapter)
 
+# Installation
+
+**Note:** 개발된 환경은 소스 pubspec.yaml 상단 주석을 확인
+
+## Windows
+
+특정한 버전으로 다운로드 받기 위해서 추천하는 tool: [fvm(=Flutter Version Manager)](https://fvm.app/) 
+
+**Note:** Chocolatey가 설치되어있다 가정함. 설치되어 있지 않으면 [Chocolatey](https://chocolatey.org/install) 참고
+
+1. How to install  
+```powershell
+choco install -y fvm
+```
+
+2. Set up certain flutter version
+```powershell
+fvm install <version-no>
+```
+
+3. Check installation is done
+```powershell
+fvm list
+
+# Cache Directory:  C:\Users\user\fvm\versions
+#
+# <version-no>
+```
+
+4. Set installed version
+```powershell
+# global
+#  - set global flutter version
+fvm global <version-no>
+
+# local
+#  - only under the targeting project directory
+fvm use <version-no>
+```
+
+## Mac/Linux
+
+동일하게 fvm 사용하고 싶다면
+```bash
+brew install fvm
+```
+
+사용은 [Windows](#windows)와 동일함
+
+**Note:** 통합 버전 매니저를 이용하고 싶다면 [asdf](https://github.com/asdf-vm/asdf-plugins) 참고
+
+
+# Commands
+## Run
+
+fvm 사용하지 않는 경우
+```powershell
+# mobile
+flutter run
+# web
+flutter run -d web-server --web-renderer canvaskit
+```
+
+fvm 사용하는 경우
+```powershell
+# mobile
+fvm flutter run
+# web
+fvm flutter run -d web-server --web-renderer canvaskit
+```
+
+## Test
+
+fvm 사용하지 않는 경우
+```powershell
+flutter test
+```
+
+fvm 사용하는 경우
+```powershell
+fvm flutter test
+```
+
+## Build
+fvm 사용하지 않는 경우
+```powershell
+# mobile
+flutter build appbundle # appbundle or apk
+# web
+flutter build web --web-renderer canvaskit
+```
+
+fvm 사용하는 경우
+```powershell
+# mobile
+fvm flutter build appbundle # appbundle or apk
+# web
+fvm flutter build web --web-renderer canvaskit
+```
+
+
+# Packages
 ## build_runner
 - 반복적으로 사용되는 기능들을 code generation 자동으로 생성해주는 패키지
 - freezed, json_serializable, auto_route, mockito, flutter_gen 등 다양한 패키지들을 위한 코드를 만들어 줌  
