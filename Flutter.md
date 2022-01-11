@@ -1,4 +1,5 @@
 # Flutter
+Flutter 설치, 명령어, 패키지 내용 등 Flutter Framework에 관련된 내용을 다름
 ## Table of content
 - [Installation](#installation)
     - [Windows](#windows)
