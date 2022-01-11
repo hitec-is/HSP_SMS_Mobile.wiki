@@ -1,17 +1,15 @@
 # Flutter Packages
 ## Table of content
-- [Packages](#packages)
-    - [build_runner](#build_runner)
-    - [freezed](#freezed)
-    - [dartz](#dartz)
-    - [json_serializable](#json_serializable)
-    - [riverpod](#riverpod)
+- [build_runner](#build_runner)
+- [freezed](#freezed)
+- [json_serializable](#json_serializable)
+- [dartz](#dartz)
+- [riverpod](#riverpod)
 
-## Packages
-
-### build_runner
+## build_runner
 - 반복적으로 사용되는 기능들을 code generation 자동으로 생성해주는 패키지
-- freezed, json_serializable, auto_route, mockito, flutter_gen 등 다양한 패키지들을 위한 코드를 만들어 줌
+- freezed, json_serializable, auto_route, mockito, flutter_gen 등 다양한 패키지들을 위한 코드를 만들어 줌  
+
 **패키지 선언**  
 <mark style='background-color: #ffd33d'>pubspec.yaml</mark>
 ```yaml
@@ -37,10 +35,23 @@ flutter pub run build_runner watch --delete-conflicting-outputs
 
 **<Note>**  --delete-conflicting-outputs parameter는 이전 build된 파일과 충돌되는 부분이 있을 때 지우고 다시 생성해주는 안전망 역할을 함
 
-### freezed
+## freezed
 - dart 자체적으로 지원하지 않는 data class, tagged union(or sealed class) 를 생성해주는 패키지
 - json_serializable 패키지와 연동하여 Serialization, Deserialization 코드도 자동으로 생성할 수 있음
 - 정의 이후 build_runner command 를 사용하여 코드 생성을 해줘야 사용할 수 있음
+
+### data class
+- toString, hashCode, equals, copy 등을 자동으로 만들어 주는 클래스
+- dart 는 hashCode 를 이용하여 == 여부를 판단하기 때문에 같은 데이터를 갖고 있더라도 다른 객체로 판단하기 때문에 불편한 점이 존재
+- 공식 문서는 [다음(kotlin)](https://kotlinlang.org/docs/data-classes.html)을 참고
+
+### Sealed class
+- 하위 클래스의 제한된 클래스 계급을 만들어주는 클래스
+- 자기 자신은 abstract class임에 주의
+- 정보를 더 많이 담을 수 있는 enum의 형태로 사용함
+- enum을 사용했을 때 compiler가 문제를 잡아내지 못하는 경우를 막아줄 수 있다 => 불가능한 상태를 불가능하게 만들어 준다
+- 코드를 수정하게 되었을 때, 의도치 않은 에러가 발생하는 것을 compiler를 이용하여 쉽게 막아줄 수 있게 만들어주는 유용한 패턴
+- 공식 문서는 [다음(kotlin)](https://kotlinlang.org/docs/sealed-classes.html)을 참고
 
 **패키지 선언**  
 <mark style='background-color: #ffd33d'>pubspec.yaml</mark>
@@ -101,26 +112,35 @@ class FileName with $FileName {
 **code generation**  
 [command](#build_runner)
 
-#### data class
-- toString, hashCode, equals, copy 등을 자동으로 만들어 주는 클래스
-- dart 는 hashCode 를 이용하여 == 여부를 판단하기 때문에 같은 데이터를 갖고 있더라도 다른 객체로 판단하기 때문에 불편한 점이 존재
-- 공식 문서는 [다음](https://kotlinlang.org/docs/data-classes.html) 을 참고
+**<주의>**: 객체를 여러 번 nested 하게 만들 경우 코드가 제대로 생성되지 않음 => 각 폴더의 ./build.yaml을 참고 ([공식 해결 방법](https://pub.dev/packages/freezed#fromjson---classes-with-multiple-constructors) 참고)
 
-#### Sealed class
-- 하위 클래스의 제한된 클래스 계급을 만들어주는 클래스
-- 자기 자신은 abstract class임에 주의
-- 정보를 더 많이 담을 수 있는 enum의 형태로 사용함
-- enum을 사용했을 때 compiler가 문제를 잡아내지 못하는 경우를 막아줄 수 있다 => 불가능한 상태를 불가능하게 만들어 준다
-- 코드를 수정하게 되었을 때, 의도치 않은 에러가 발생하는 것을 compiler를 이용하여 쉽게 막아줄 수 있게 만들어주는 유용한 패턴
-- 공식 문서는 [다음](https://kotlinlang.org/docs/sealed-classes.html)을 참고
+### json_serializable
+- serialization, deserialization 하는 코드를 build_runner를 통해서 자동 생성하게 해주는 패키지
+- 사용 방법은 [freezed](#freezed) 참고
 
-### dartz
+**패키지 선언**  
+<mark style='background-color: #ffd33d'>pubspec.yaml</mark>
+```yaml
+dependencies:
+  ...
+  json_annotation: <latest-version>
+  ...
+
+dev_dependencies:
+  ...
+  json_serializable: <latest-version>
+  ...
+```
+**<주의>**: 객체를 여러 번 nested 하게 만들 경우 코드가 제대로 생성되지 않음 => 만들어져 있는 ./build.yaml을 참고 ([공식 해결 방법](https://pub.dev/packages/freezed#fromjson---classes-with-multiple-constructors) 참고)
+
+
+## dartz
 - dart 에서 functional programing 기능을 사용할 수 있게 해주는 패키지
 - Either
     - 어떠한 값이 두 가지 타입을 가질 수 있는 경우를 표현
     - presentation layer에서 맞는 값(Right)을 가지는 경우에는 맞는 값을 보여줘야 하지만 잘못된 값(Left)을 가졌을 때 역시 잘못된 값이라는 것을 보여줘야 하기 때문에 선택한 방법
     - Either<A,B> 형태로 정의하고 값을 right 혹은 left 형태로 반환함
-    - 해당 패턴은 [dartz](https://pub.dev/packages/dartz) 패키지를 이용하여 구현함
+- [공식문서](https://pub.dev/packages/dartz)
 
 **패키지 선언**  
 <mark style='background-color: #ffd33d'>pubspec.yaml</mark>
@@ -149,26 +169,7 @@ Either<Data,Failure> fetchData() {
 ...
 ```
 
-### json_serializable
-- serialization, deserialization 하는 코드를 build_runner를 통해서 자동 생성하게 해주는 패키지
-- 사용 방법은 [freezed](#freezed) 참고
-
-**패키지 선언**  
-<mark style='background-color: #ffd33d'>pubspec.yaml</mark>
-```yaml
-dependencies:
-  ...
-  json_annotation: <latest-version>
-  ...
-
-dev_dependencies:
-  ...
-  json_serializable: <latest-version>
-  ...
-```
-**<주의>**: 일반적인 경우 객체를 여러 번 nested 하게 만들 경우 코드가 제대로 생성되지 않음 => 만들어져 있는 ./build.yaml을 참고 ([공식 해결 방법](https://pub.dev/packages/freezed#fromjson---classes-with-multiple-constructors) 참고)
-
-### riverpod
+## riverpod
 - state management 와 dependency injection을 도와주는 패키지
 - 여러가지 riverpod 패키지 중 선택 기준은 [이곳](https://riverpod.dev/docs/getting_started#what-package-to-install)을 참고
 - 기본 사용 방법은 [이곳](https://riverpod.dev/docs/getting_started#usage-example-hello-world)을 참고
